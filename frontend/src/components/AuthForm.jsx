@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 
 export default function AuthForm({ onLogin, onRegister, busy, message, error }) {
   const [mode, setMode] = useState("login");

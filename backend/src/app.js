@@ -4,10 +4,12 @@ const authRoutes = require("./routes/authRoutes");
 const appointmentRoutes = require("./routes/appointmentRoutes");
 
 const app = express();
+const clientOrigins = (process.env.CLIENT_ORIGIN || "http://localhost:5173,http://127.0.0.1:5173")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 
-app.use(cors({
-  origin: process.env.CLIENT_ORIGIN || "http://localhost:5173"
-}));
+app.use(cors({ origin: clientOrigins }));
 app.use(express.json({ limit: "10kb" }));
 
 app.get("/api/health", (req, res) => res.json({ status: "ok" }));

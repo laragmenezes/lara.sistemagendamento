@@ -1,3 +1,5 @@
+import React from "react";
+
 function formatDate(value) {
   return new Intl.DateTimeFormat("pt-BR", {
     dateStyle: "long",

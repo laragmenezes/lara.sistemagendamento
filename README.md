@@ -93,7 +93,7 @@ Copy-Item .env.example .env
 npm run dev
 ```
 
-Acesse `http://localhost:5173`. A variável `VITE_API_URL` define a URL base da API. O frontend oferece cadastro e login, envia o JWT nas chamadas protegidas e permite criar, listar, editar e excluir agendamentos. A interface indica carregamento, lista vazia, sucesso, erros de validação/autenticação e falhas de conexão. O botão “Sair” encerra a sessão local.
+Acesse `http://localhost:5173` ou `http://127.0.0.1:5173`. A variável `VITE_API_URL` define a URL base da API. `CLIENT_ORIGIN` aceita uma lista de origens separadas por vírgula; após alterá-la, reinicie o backend. O frontend oferece cadastro e login, envia o JWT nas chamadas protegidas e permite criar, listar, editar e excluir agendamentos. A interface indica carregamento, lista vazia, sucesso, erros de validação/autenticação e falhas de conexão. O botão “Sair” encerra a sessão local.
 
 Para validar a compilação da interface:
 

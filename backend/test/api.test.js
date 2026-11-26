@@ -1,6 +1,7 @@
 process.env.DB_STORAGE = ":memory:";
 process.env.JWT_SECRET = "chave-de-teste-com-tamanho-suficiente-123456";
 process.env.JWT_EXPIRES_IN = "1h";
+process.env.CLIENT_ORIGIN = "http://localhost:5173,http://127.0.0.1:5173";
 
 const { before, after, beforeEach, test } = require("node:test");
 const assert = require("node:assert/strict");
@@ -30,6 +31,22 @@ beforeEach(async () => {
 
 after(async () => {
   await sequelize.close();
+});
+
+test("allows the configured frontend origins through CORS", async () => {
+  const response = await request(app)
+    .options("/api/auth/login")
+    .set("Origin", "http://127.0.0.1:5173")
+    .set("Access-Control-Request-Method", "POST")
+    .set("Access-Control-Request-Headers", "content-type")
+    .expect(204);
+  assert.equal(response.headers["access-control-allow-origin"], "http://127.0.0.1:5173");
+
+  const untrustedResponse = await request(app)
+    .get("/api/health")
+    .set("Origin", "http://untrusted.example")
+    .expect(200);
+  assert.equal(untrustedResponse.headers["access-control-allow-origin"], undefined);
 });
 
 test("rejeita cadastro com dados inválidos e e-mail duplicado", async () => {
